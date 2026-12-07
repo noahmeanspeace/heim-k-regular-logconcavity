@@ -1,0 +1,160 @@
+{
+  "domain": {
+    "n_min": 26,
+    "n_max": 5000,
+    "k_min": 30,
+    "degree_inclusive": 5001,
+    "triangle": "26 <= n <= 5000 and 30 <= k <= n+1",
+    "ordinary_tail": "For each n, k >= max(30,n+2) excludes no part through n+1."
+  },
+  "method": {
+    "ordinary": "Starting at [1,0,...], add the coefficient at m-part to m in ascending degree for each part 1 through 5001.",
+    "regular": "For each k copy p, then multiply by (1-q^d) for d=k,2k,... <= 5001 by subtracting the coefficient at m-d from m in descending degree.",
+    "delta": "a(n)^2 - a(n-1)*a(n+1)",
+    "arithmetic": "Python arbitrary-precision integers. Witness coefficients and determinants are stored as decimal strings.",
+    "digest_encoding": "Hash the ASCII decimal determinant followed by one LF for every check. The ordinary scan increases n. The triangular scan increases k, then n within each k."
+  },
+  "work": {
+    "ordinary_coefficient_additions": 12507501,
+    "regular_product_rows": 4972,
+    "regular_binomial_factors": 23578,
+    "regular_coefficient_subtractions": 52745491
+  },
+  "coverage": {
+    "reference_triangle_count": 12362878,
+    "triangle_count_by_n": 12362878,
+    "triangle_count_formula": "sum(n-28 for n=29..5000) = 4972*4973/2",
+    "total_determinant_checks": 12367853
+  },
+  "ordinary": {
+    "checks": 4975,
+    "positive": 4975,
+    "zero": 0,
+    "negative": 0,
+    "minimum_witness": {
+      "n": 27,
+      "a_n_minus_1": "2436",
+      "a_n": "3010",
+      "a_n_plus_1": "3718",
+      "delta": "3052"
+    },
+    "minimum_occurrences": 1,
+    "first_nonpositive": null,
+    "sha256_deltas": "d1c3a940246ed53646332c8a5b667544f4bb80406de9df8ae7df279da07cccf3"
+  },
+  "triangle": {
+    "checks": 12362878,
+    "positive": 12362878,
+    "zero": 0,
+    "negative": 0,
+    "minimum_witness": {
+      "n": 29,
+      "a_n_minus_1": "3718",
+      "a_n": "4565",
+      "a_n_plus_1": "5603",
+      "delta": "7271",
+      "k": 30
+    },
+    "minimum_occurrences": 1,
+    "first_nonpositive": null,
+    "sha256_deltas": "34ad883ccd75318714e5474aaa039fa19098020af44c3dc13386da1fc56ae110"
+  },
+  "boundaries": {
+    "ordinary": [
+      {
+        "n": 26,
+        "a_n_minus_1": "1958",
+        "a_n": "2436",
+        "a_n_plus_1": "3010",
+        "delta": "40516"
+      },
+      {
+        "n": 28,
+        "a_n_minus_1": "3010",
+        "a_n": "3718",
+        "a_n_plus_1": "4565",
+        "delta": "82874"
+      },
+      {
+        "n": 29,
+        "a_n_minus_1": "3718",
+        "a_n": "4565",
+        "a_n_plus_1": "5604",
+        "delta": "3553"
+      },
+      {
+        "n": 5000,
+        "a_n_minus_1": "166800841969169335828987218802327547808425240948910985503607178177016413875",
+        "a_n": "169820168825442121851975101689306431361757683049829233322203824652329144349",
+        "a_n_plus_1": "172893842978518096747262197354965370495940268765365154597697652547323374960",
+        "delta": "51159799489856138174213747105576706404348410977534529337421314595471568547893363283958040837179502130112087750392333395988850488273717307063801"
+      }
+    ],
+    "triangle": [
+      {
+        "n": 29,
+        "a_n_minus_1": "3718",
+        "a_n": "4565",
+        "a_n_plus_1": "5603",
+        "delta": "7271",
+        "k": 30
+      },
+      {
+        "n": 30,
+        "a_n_minus_1": "4565",
+        "a_n": "5603",
+        "a_n_plus_1": "6841",
+        "delta": "164444",
+        "k": 30
+      },
+      {
+        "n": 31,
+        "a_n_minus_1": "5603",
+        "a_n": "6841",
+        "a_n_plus_1": "8347",
+        "delta": "31040",
+        "k": 30
+      },
+      {
+        "n": 5000,
+        "a_n_minus_1": "27349808617670398144168411126531242932731807346445397874954923210033942070",
+        "a_n": "27837711568128868279014494689598109010275643016200351593774204371927039013",
+        "a_n_plus_1": "28334268729831439651094252342976730468678400707261280872168664233452112666",
+        "delta": "1358267803020287095611053646955283722252182571953339838220497174665466029796350405184444910003814586279356376984804448373626246947167866755549",
+        "k": 30
+      },
+      {
+        "n": 5000,
+        "a_n_minus_1": "166800841969169335828987218802327547808425240948910985503607178177016413875",
+        "a_n": "169820168825442121851975101689306431361757683049829233322203824652329144348",
+        "a_n_plus_1": "172893842978518096747262197354965370495940268765365154597697652547323374959",
+        "delta": "51159799489856138174213747105576706404348410977534529337421314595471395708397681569050165874194925844797172660267182648507709687802589665188979",
+        "k": 5000
+      },
+      {
+        "n": 5000,
+        "a_n_minus_1": "166800841969169335828987218802327547808425240948910985503607178177016413875",
+        "a_n": "169820168825442121851975101689306431361757683049829233322203824652329144349",
+        "a_n_plus_1": "172893842978518096747262197354965370495940268765365154597697652547323374959",
+        "delta": "51159799489856138174213747105576706404348410977534529337421314595471735348735332453293869824398304457659896175633282306974354095451894323477676",
+        "k": 5001
+      }
+    ],
+    "immediately_below_n_min_outside_counts": {
+      "n": 25,
+      "a_n_minus_1": "1575",
+      "a_n": "1958",
+      "a_n_plus_1": "2436",
+      "delta": "-2936"
+    },
+    "immediately_below_k_min_outside_counts": {
+      "n": 29,
+      "a_n_minus_1": "3718",
+      "a_n": "4564",
+      "a_n_plus_1": "5603",
+      "delta": "-1858",
+      "k": 29
+    }
+  },
+  "strict_log_concavity_everywhere_in_domain": true
+}

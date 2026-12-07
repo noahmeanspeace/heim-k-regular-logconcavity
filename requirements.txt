@@ -1,0 +1,2 @@
+# All primary verification scripts (`verify_all.py`, `arc_bounds.py`, `finite_verify.py`, `independent_product.py`)
+# use Python 3.10+ standard library only (no third-party packages required).
